@@ -34,7 +34,7 @@
   }
   var audio = $("#audio");
   /* 音声ファイルの場所は、audio が空なら audio/epNN.mp3（NN=回の番号）を使う */
-  if (SHOW.audio !== false) EPS.forEach(function (e) { if (!e.audio) e.audio = "audio/ep" + ("0" + e.no).slice(-2) + ".mp3"; });
+  if (SHOW.audio !== false) EPS.forEach(function (e) { if (!e.audio && (!Array.isArray(SHOW.audio) || SHOW.audio.indexOf(e.no) >= 0)) e.audio = "audio/ep" + ("0" + e.no).slice(-2) + ".mp3"; });
   var cur = null, SPEEDS = [1, 1.25, 1.5, 0.8], speedI = 0;
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
